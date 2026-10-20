@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Retzef Bot" },
+    { "path": "/dashboard/overview", "title": "Retzef Bot Overview" },
+    { "path": "/dashboard/ai", "title": "Retzef Bot AI moderation" },
+    { "path": "/dashboard/security", "title": "Retzef Bot Security" },
+    { "path": "/dashboard/automod", "title": "Retzef Bot AutoMod" },
+    { "path": "/dashboard/logs", "title": "Retzef Bot Event logs" },
+    { "path": "/dashboard/backups", "title": "Retzef Bot Backups" },
+    { "path": "/dashboard/settings", "title": "Retzef Bot Settings" }
+  ]
+}
