@@ -1,70 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="Meet Retzef Bot — moderation and community tools for your Discord server.">
-  <title>Retzef Bot — Keep your community moving</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1015"><meta name="description" content="Retzef Bot — tools for a better Discord community.">
+<title>Retzef Bot | Your Discord, in good hands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Retzef Bot home"><span class="brand-mark"><i></i><i></i><i></i></span><span>retzef<span class="brand-muted">bot</span></span></a>
-    <nav class="nav-links"><a href="#features">Features</a><a href="#getting-started">Getting started</a><a href="#faq">FAQ</a></nav>
-    <a class="button button-small button-outline" id="connect-button" href="/api/auth/discord">Connect Discord <span aria-hidden="true">↗</span></a>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> MADE FOR YOUR DISCORD COMMUNITY</div>
-      <h1>A calmer server.<br>A <span class="gradient-text">stronger community.</span></h1>
-      <p class="hero-copy">Meet Retzef Bot — a home for moderation, server tools and community features, designed to make managing your Discord server simpler.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" id="add-bot" href="https://discord.com/oauth2/authorize?client_id=1563245882403459143&amp;scope=bot%20applications.commands&amp;permissions=8"><span aria-hidden="true">✦</span> Add Retzef Bot <span class="arrow">↗</span></a>
-        <a class="button button-outline" href="#features">Explore features <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="security-note"><span aria-hidden="true">◈</span> Discord sign-in is handled by Discord OAuth2. Your password is never shared with Retzef Bot.</p>
-    </section>
-
-    <section class="preview-wrap" aria-label="Retzef Bot feature preview">
-      <div class="preview-window">
-        <div class="preview-top"><div class="window-dots"><i></i><i></i><i></i></div><span>RETZEF CONTROL CENTER</span><span class="preview-status"><i></i> COMMUNITY TOOLS</span></div>
-        <div class="preview-body">
-          <aside class="preview-sidebar"><div class="sidebar-brand"><span class="mini-mark">R</span><span>Retzef</span></div><div class="side-label">WORKSPACE</div><div class="side-item active"><span>▦</span> Overview</div><div class="side-item"><span>♧</span> Moderation</div><div class="side-item"><span>◷</span> Activity logs</div><div class="side-item"><span>✉</span> Welcome &amp; tickets</div><div class="side-item"><span>⚙</span> Settings</div><div class="sidebar-bottom">Your community, in one place.</div></aside>
-          <div class="preview-main"><div class="preview-heading"><div><span class="preview-kicker">YOUR SERVER</span><h2>Community overview</h2><p>A clearer view of the tools you use every day.</p></div><span class="demo-chip">DESIGN PREVIEW</span></div>
-            <div class="preview-cards"><article class="preview-card"><span class="card-icon violet">⌘</span><span class="card-label">MODERATION</span><strong>Tools for your team</strong><small>Keep everyday actions organized.</small></article><article class="preview-card"><span class="card-icon blue">◷</span><span class="card-label">ACTIVITY</span><strong>Events in one place</strong><small>Review server activity clearly.</small></article><article class="preview-card"><span class="card-icon mint">✦</span><span class="card-label">COMMUNITY</span><strong>Better member flow</strong><small>Plan welcome and support tools.</small></article></div>
-            <div class="activity-panel"><div class="activity-title"><strong>Community activity</strong><span>Example preview</span></div><div class="activity-row"><span class="activity-symbol purple">✓</span><div><strong>Moderation tools</strong><small>Tools for a more manageable server</small></div><span class="activity-tag">TOOLS</span></div><div class="activity-row"><span class="activity-symbol cyan">↗</span><div><strong>Discord connection</strong><small>Use official Discord authorization</small></div><span class="activity-tag">OAUTH2</span></div><div class="activity-row"><span class="activity-symbol green">✦</span><div><strong>Retzef Bot</strong><small>A growing set of community features</small></div><span class="activity-tag">RETZEF</span></div></div>
-          </div>
-        </div>
-      </div>
-      <p class="preview-caption">Illustrative interface preview — not live server data.</p>
-    </section>
-
-    <section class="section" id="features"><div class="section-heading"><span class="section-kicker">BUILT FOR REAL COMMUNITIES</span><h2>Useful tools, <span class="gradient-text">without the clutter.</span></h2><p>A simple starting point for a bot that can grow with your server.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon purple">⌘</div><span class="feature-number">01 / MODERATION</span><h3>Everyday moderation</h3><p>A clear home for moderation commands and tools for your server team.</p></article>
-        <article class="feature-card"><div class="feature-icon blue">◷</div><span class="feature-number">02 / ACTIVITY</span><h3>Know what changed</h3><p>Make important server activity easier for moderators to review.</p></article>
-        <article class="feature-card"><div class="feature-icon mint">✦</div><span class="feature-number">03 / COMMUNITY</span><h3>Welcome people in</h3><p>Build a friendlier first step for members joining your community.</p></article>
-        <article class="feature-card"><div class="feature-icon orange">▤</div><span class="feature-number">04 / SUPPORT</span><h3>Organize support</h3><p>Give community questions and suggestions a more organized place to go.</p></article>
-        <article class="feature-card"><div class="feature-icon pink">♧</div><span class="feature-number">05 / CONTROL</span><h3>Clear permissions</h3><p>Keep server access and moderator responsibilities easy to understand.</p></article>
-        <article class="feature-card"><div class="feature-icon cyan">↗</div><span class="feature-number">06 / ACCOUNT</span><h3>Connect securely</h3><p>Sign in through Discord's official OAuth2 flow and disconnect when you want.</p></article>
-      </div>
-      <p class="feature-disclaimer">Feature descriptions are the product direction; individual bot commands and dashboard controls may not be implemented yet.</p>
-    </section>
-
-    <section class="getting-started" id="getting-started"><div class="section-heading"><span class="section-kicker">GET STARTED</span><h2>Three steps to get going.</h2><p>Start with Discord, then explore the tools as they become available.</p></div><div class="steps"><article class="step"><span class="step-count">01</span><h3>Add the bot</h3><p>Choose your Discord server and review the permissions before authorizing.</p></article><article class="step"><span class="step-count">02</span><h3>Set up your server</h3><p>Follow the bot's available setup instructions and check the permissions it needs.</p></article><article class="step"><span class="step-count">03</span><h3>Make it yours</h3><p>Explore available community tools and keep an eye out for future updates.</p></article></div></section>
-
-    <section class="faq-section" id="faq"><div class="section-heading"><span class="section-kicker">GOOD TO KNOW</span><h2>Frequently asked questions</h2></div><div class="faq-list"><details><summary>Is Retzef Bot ready to use?</summary><p>The website is live. Bot commands and dashboard features depend on what has been implemented and enabled in the Discord application.</p></details><details><summary>Does Retzef Bot see my Discord password?</summary><p>No. This site uses Discord's authorization flow. Never enter your Discord password on a third-party page that imitates Discord.</p></details><details><summary>Why connect my Discord account?</summary><p>Discord sign-in can identify your account for website features. The current sign-in flow requests basic identity information only.</p></details><details><summary>Can I remove the bot later?</summary><p>Yes. You can remove a bot from a server through Discord's server settings or member list.</p></details></div></section>
-
-    <section class="final-cta"><div class="final-orb">R</div><span class="section-kicker">YOUR SERVER. YOUR COMMUNITY.</span><h2>Let's build something <span class="gradient-text">useful.</span></h2><p>Bring Retzef Bot to your Discord community and see what's next.</p><a class="button button-primary" href="https://discord.com/oauth2/authorize?client_id=1563245882403459143&amp;scope=bot%20applications.commands&amp;permissions=8">Add Retzef Bot <span class="arrow">↗</span></a></section>
-    <section class="account-card" id="account-card" hidden><div class="account-avatar" id="account-avatar">R</div><div class="account-info"><span class="account-label">DISCORD CONNECTED</span><strong id="account-name">Connected account</strong><span id="account-id" class="account-id"></span></div><button id="disconnect-button" class="disconnect-button" type="button">Disconnect</button></section>
-    <p id="notice" class="notice" role="status" aria-live="polite"></p>
-  </main>
-  <footer><a class="brand footer-brand" href="/"><span class="brand-mark"><i></i><i></i><i></i></span><span>retzef<span class="brand-muted">bot</span></span></a><span>© <span id="year"></span> Retzef Bot</span><span>Made for your Discord community ✦</span></footer>
-</body>
-</html>
+<header class="site-header"><a class="brand" href="/"><span class="brand-icon">R<span>.</span></span><span>RETZEF <b>BOT</b></span></a><nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav><a class="header-cta" id="connect-button" href="/api/auth/discord">Dashboard login <span>↗</span></a></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="live-label"><span></span> THE COMMUNITY TOOLKIT</div><h1>Your Discord.<br><em>Running smoother.</em></h1><p>Meet Retzef Bot — a home for community tools, moderation workflows and the little things that make a server feel like yours.</p><div class="hero-buttons"><a class="btn btn-green" id="add-bot" href="https://discord.com/oauth2/authorize?client_id=1563245882403459143&amp;scope=bot%20applications.commands&amp;permissions=0">Add to Discord <span>↗</span></a><a class="btn btn-quiet" href="#features">Explore the toolkit <span>↓</span></a></div><div class="trust-line"><span>✓</span> Sign in securely through Discord. Your password stays with Discord.</div></div>
+ <div class="hero-art" aria-label="Illustrative Retzef Bot preview"><div class="art-grid"></div><div class="bot-card"><div class="bot-card-top"><div class="bot-avatar">R<span>.</span></div><div><b>Retzef Bot</b><small>COMMUNITY ASSISTANT</small></div><span class="menu-dots">•••</span></div><div class="welcome-box"><span class="welcome-mark">✳</span><div><b>A better server starts here.</b><small>One place for your community tools.</small></div></div><div class="mini-label">YOUR TOOLKIT <span>PREVIEW</span></div><div class="tool-row"><span class="tool-symbol green">⌘</span><div><b>Moderation</b><small>Keep things organized</small></div><span class="tool-arrow">↗</span></div><div class="tool-row"><span class="tool-symbol blue">✦</span><div><b>Community</b><small>Welcome and support ideas</small></div><span class="tool-arrow">↗</span></div><div class="tool-row"><span class="tool-symbol amber">≋</span><div><b>Activity</b><small>Make server events clearer</small></div><span class="tool-arrow">↗</span></div><div class="card-foot"><span class="tiny-dot"></span> PRODUCT CONCEPT <span class="foot-right">NOT LIVE DATA</span></div></div><div class="floating-tag"><span>✦</span> Built for communities</div></div>
+</section>
+<div class="ticker"><span>COMMUNITY FIRST</span><i>✳</i><span>LESS CLUTTER</span><i>✳</i><span>MORE CONTROL</span><i>✳</i><span>MADE WITH RETZEF</span></div>
+<section class="features section" id="features"><div class="section-intro"><div class="overline">WHAT IT'S ABOUT</div><h2>The essentials.<br><em>All in one place.</em></h2><p>Retzef Bot is being shaped around the everyday needs of Discord communities. These are planned areas, not a claim that every command is already available.</p></div><div class="feature-list"><article><span class="feature-no">01</span><span class="feature-icon green">⌘</span><div><h3>Moderation tools</h3><p>A clearer way to think about server rules, team workflows and everyday moderation.</p></div><span class="feature-plus">↗</span></article><article><span class="feature-no">02</span><span class="feature-icon blue">✦</span><div><h3>Member experience</h3><p>Ideas for welcoming members and making the first visit feel less confusing.</p></div><span class="feature-plus">↗</span></article><article><span class="feature-no">03</span><span class="feature-icon amber">≋</span><div><h3>Activity &amp; support</h3><p>Keep community events, questions and suggestions easier to follow.</p></div><span class="feature-plus">↗</span></article><article><span class="feature-no">04</span><span class="feature-icon rose">◎</span><div><h3>Account connection</h3><p>Use Discord's official sign-in flow for the website's account features.</p></div><span class="feature-plus">↗</span></article></div></section>
+<section class="how section" id="how"><div class="overline">GET STARTED</div><h2>Up and running<br><em>in a few steps.</em></h2><div class="steps"><article><span>STEP 01</span><h3>Invite Retzef</h3><p>Choose your server and review the permissions Discord asks you to approve.</p></article><article><span>STEP 02</span><h3>Check what's available</h3><p>Use only commands and features that are currently enabled for the bot.</p></article><article><span>STEP 03</span><h3>Grow together</h3><p>Follow updates as the Retzef Bot toolkit develops.</p></article></div></section>
+<section class="faq section" id="faq"><div><div class="overline">QUICK ANSWERS</div><h2>Good to <em>know.</em></h2></div><div class="faq-list"><details><summary>Are all features ready today?</summary><p>No. This page describes the direction of the project. Available commands depend on what has actually been built and enabled in the Discord bot.</p></details><details><summary>Is Discord sign-in safe?</summary><p>The website redirects you to Discord's official authorization page. Retzef Bot should never ask you to type your Discord password into this website.</p></details><details><summary>What does Dashboard login do?</summary><p>It connects your Discord identity to the website. Dashboard controls shown in concept art are not live server controls.</p></details></div></section>
+<section class="bottom-cta"><div class="cta-mark">R<span>.</span></div><div><div class="overline">YOUR COMMUNITY, YOUR WAY</div><h2>Make room for <em>better.</em></h2><p>Start with Retzef Bot and follow the project as it grows.</p></div><a class="btn btn-green" href="https://discord.com/oauth2/authorize?client_id=1563245882403459143&amp;scope=bot%20applications.commands&amp;permissions=0">Add Retzef Bot ↗</a></section>
+<section class="account-card" id="account-card" hidden><div class="account-avatar" id="account-avatar">R</div><div class="account-info"><span class="account-label">DISCORD CONNECTED</span><strong id="account-name">Connected account</strong><span id="account-id" class="account-id"></span></div><button id="disconnect-button" class="disconnect-button" type="button">Disconnect</button></section><p id="notice" class="notice" role="status" aria-live="polite"></p>
+</main><footer><a class="brand footer-brand" href="/"><span class="brand-icon">R<span>.</span></span><span>RETZEF <b>BOT</b></span></a><span>© <span id="year"></span> Retzef Bot</span><span>Built for communities, one update at a time.</span></footer>
+</body></html>
