@@ -72,4 +72,5 @@ $('guildId').value=guild||'Not selected';
 async function init(){if(!guild){$('serverName').textContent='No server selected';$('serverIcon').textContent='?';return}try{const r=await fetch('/api/auth/servers',{credentials:'same-origin',cache:'no-store'});if(r.status===401)throw new Error('Please log in to Discord first.');const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Could not verify server access.');const server=(d.servers||[]).find(s=>s.id===guild);if(!server)throw new Error('This server is not available to your connected Discord account.');$('serverName').textContent=server.name;$('crumbName').textContent=server.name;$('overviewServer').textContent=server.name;$('serverIcon').textContent=(server.name||'R').slice(0,1).toUpperCase();load()}catch(e){$('serverName').textContent='Access check failed';$('pageDesc').textContent=e.message;document.querySelector('.notice').textContent=e.message+' Return to the server list and try again.';document.querySelectorAll('.section').forEach(s=>s.style.display='none')}}
 init();
 </script>
+<script src="/manage-live.js"></script>
 </body></html>
