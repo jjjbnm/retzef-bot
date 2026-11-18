@@ -12,7 +12,7 @@ function showState(name){["login-prompt","servers-loading","servers-empty","serv
 function avatarUrl(g){return g.icon?"https://cdn.discordapp.com/icons/"+g.id+"/"+g.icon+".png?size=96":null;}
 function renderServers(servers){
  $("servers-grid").innerHTML="";$("server-count").textContent=servers.length+" server"+(servers.length===1?"":"s");
- if(!servers.length){$("servers-subtitle")?.textContent="No manageable servers found.";showState("servers-empty");return;}
+ if(!servers.length){showState("servers-empty");return;}
  showState("");
  servers.forEach(g=>{
   const card=document.createElement("article");card.className="server-card";
