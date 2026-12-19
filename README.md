@@ -16,6 +16,22 @@ A small static website with a Discord bot invite and server-side Discord OAuth2 
    Replace the example host with your actual Vercel domain. It must match `SITE_URL`.
 5. Redeploy after setting environment variables.
 
+## Live ticket system
+
+The dashboard now includes a live Discord ticket setup for the `retzef bot` application. Add these Vercel environment variables before using the setup buttons:
+
+- `DISCORD_BOT_TOKEN` = the bot token for the Retzef bot application
+- `DISCORD_APPLICATION_ID` = `1563245882403459143`
+- `DISCORD_PUBLIC_KEY` = the application public key used to verify Discord interactions
+
+After deployment, open the server workspace, choose **Tickets**, and press **Create staff category and panel**. This creates or reuses a `staff` category, publishes an AI Ticket Bot-style `open-a-ticket` panel with category buttons, and creates private ticket channels inside `staff`. Press **Register commands** to add `/ticket` and `/ticket-close` to the server.
+
+For live button interactions, set Discord Developer Portal → the Retzef bot application → General Information → Interactions Endpoint URL to:
+
+`https://<your-vercel-domain>/api/interactions`
+
+The endpoint verifies Discord signatures, creates private channels with the opener and `staff` role, posts a welcome message, and supports closing tickets from the button or `/ticket-close`.
+
 The OAuth flow requests only `identify`, uses a random state value, exchanges the authorization code on the server, and stores a signed HttpOnly session cookie. OAuth tokens are not sent to browser JavaScript.
 
 ## Bot invite
