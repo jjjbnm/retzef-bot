@@ -30,6 +30,17 @@ module.exports = async function handler(req, res) {
     const commands = [
       { name: "ticket", description: "Open a Retzef support ticket", type: 1 },
       { name: "ticket-close", description: "Close the current Retzef ticket", type: 1 },
+      {
+        name: "kick",
+        description: "Kick a member from the server",
+        type: 1,
+        default_member_permissions: "2",
+        dm_permission: false,
+        options: [
+          { type: 6, name: "user", description: "The member to kick", required: true },
+          { type: 3, name: "reason", description: "Why the member is being kicked", required: false, max_length: 512 },
+        ],
+      },
     ];
     const results = [];
     for (const command of commands) {

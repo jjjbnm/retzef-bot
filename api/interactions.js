@@ -12,6 +12,7 @@ function verify(req, raw) {
 
 function cleanName(name) { return String(name || "user").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").slice(0, 24) || "user"; }
 function reply(res, data) { return res.status(200).json(data); }
+function commandOption(interaction, name) { return interaction.data?.options?.find(option => option.name === name); }
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
@@ -56,6 +57,23 @@ module.exports = async function handler(req, res) {
       return reply(res, { type: 4, data: { content: "Ticket closed. This channel is now marked closed.", flags: 64 } });
     }
     if (interaction.type === 2) {
+      if (interaction.data?.name === "kick") {
+        const invokerPermissions = BigInt(interaction.member?.permissions || "0");
+        if ((invokerPermissions & 2n) !== 2n) {
+          return reply(res, { type: 4, data: { content: "You need the **Kick Members** permission to use this command.", flags: 64 } });
+        }
+        const targetOption = commandOption(interaction, "user");
+        const targetId = targetOption?.value;
+        const reason = String(commandOption(interaction, "reason")?.value || "No reason provided").slice(0, 512);
+        const target = interaction.data?.resolved?.users?.[targetId];
+        if (!targetId) return reply(res, { type: 4, data: { content: "Choose a member to kick.", flags: 64 } });
+        if (targetId === interaction.member?.user?.id) {
+          return reply(res, { type: 4, data: { content: "You cannot kick yourself.", flags: 64 } });
+        }
+        await discord(`/guilds/${interaction.guild_id}/members/${targetId}?reason=${encodeURIComponent(reason)}`, { method: "DELETE" });
+        const displayName = target?.global_name || target?.username || `<@${targetId}>`;
+        return reply(res, { type: 4, data: { content: `${displayName} has been kicked.\nReason: ${reason}`, allowed_mentions: { parse: [] } } });
+      }
       if (interaction.data?.name === "ticket") return reply(res, { type: 4, data: { content: "Use the ticket panel in #open-a-ticket to open a private support ticket.", flags: 64 } });
       if (interaction.data?.name === "ticket-close") {
         const channel = await discord(`/channels/${interaction.channel_id}`);

@@ -24,7 +24,7 @@ The dashboard now includes a live Discord ticket setup for the `retzef bot` appl
 - `DISCORD_APPLICATION_ID` = `1563245882403459143`
 - `DISCORD_PUBLIC_KEY` = the application public key used to verify Discord interactions
 
-After deployment, open the server workspace, choose **Tickets**, and press **Create staff category and panel**. This creates or reuses a `staff` category, publishes an AI Ticket Bot-style `open-a-ticket` panel with category buttons, and creates private ticket channels inside `staff`. Press **Register commands** to add `/ticket` and `/ticket-close` to the server.
+After deployment, open the server workspace, choose **Tickets**, and press **Create staff category and panel**. This creates or reuses a `staff` category, publishes an AI Ticket Bot-style `open-a-ticket` panel with category buttons, and creates private ticket channels inside `staff`. Press **Register commands** to add `/ticket`, `/ticket-close`, and `/kick` to the server. `/kick` is restricted to members with Discord's **Kick Members** permission and accepts a required member plus an optional reason.
 
 For live button interactions, set Discord Developer Portal → the Retzef bot application → General Information → Interactions Endpoint URL to:
 
