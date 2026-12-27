@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { createAppServer } from '../server.js';
 import { features,modules,serverPages } from '../public/content.js';
 import * as pages from '../public/pages.js';
+import {header,navLinks} from '../public/ui.js';
 import { dashboardShell,overview,settingsPage,canEdit } from '../public/dashboard.js';
 
 const serverSample={id:'1001',name:'Gta',initials:'G',color:'#397786'};
@@ -92,4 +93,15 @@ test('local preview settings and ideas persist independently',async()=>{
     if(app.listening)await stop();
     await fs.unlink(file).catch(()=>{});
   }
+});
+
+test('public navigation follows the BotGhost website header',()=>{
+  assert.deepEqual(navLinks.map(([label])=>label),['Features','Commands','Discover','Docs']);
+  const html=header('/features',false,false);
+  const desktop=html.split('<span class="bps-sp">')[0];
+  assert.match(desktop,/href="\/features" aria-current="page"/);
+  assert.ok(!desktop.includes('Leaderboards'));
+  assert.ok(html.includes('Dashboard') && html.includes('Sign in') && html.includes('Add to Discord'));
+  assert.match(html,/class="bps-mnav" id="mobile-menu"/);
+  assert.ok(pages.home().includes('Online right now'));
 });

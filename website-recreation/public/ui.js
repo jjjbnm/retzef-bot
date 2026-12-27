@@ -8,20 +8,21 @@ export const addButton = (size='lg') => btn('Add to Discord',invite,'acc','disco
 export const search = (placeholder,id,shortcut=false) => '<label class="bps-search">'+icon('magnifying-glass')+'<span class="bps-sr">'+esc(placeholder)+'</span><input id="'+id+'" type="search" placeholder="'+esc(placeholder)+'" autocomplete="off">'+(shortcut?'<kbd>/</kbd>':'')+'</label>';
 export const pageHead = (title,lead,extra='') => '<header class="bps-ph"><span class="bps-ph-glow"></span><h1 class="bps-page-h">'+esc(title)+'</h1><p class="bps-lead">'+esc(lead)+'</p>'+extra+'</header>';
 export const wrapBody = html => '<div class="bps-wrap bps-body">'+html+'</div>';
-export const navLinks = [['Features','/features','table-cells'],['Commands','/commands','terminal'],['Leaderboards','/leaderboard','trophy'],['Discover','/discover','compass'],['Docs','/docs','book']];
+export const navLinks = [['Features','/features','table-cells'],['Commands','/commands','terminal'],['Discover','/discover','compass'],['Docs','/docs','book']];
 export function header(path,light,preview) {
-  const link = ([label,href]) => '<a class="bps-link'+(path===href||path.startsWith(href+'/')?' active':'')+'" href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>';
+  const link = ([label,href]) => '<a class="bps-link" href="'+href+'"'+(path===href||path.startsWith(href+'/')?' aria-current="page"':'')+'>'+label+'</a>';
+  const mobileLinks=[['Home','/','house'],...navLinks,['Status','/status','user-check'],['Contact','/contact','envelope'],['Ideas','/ideas','lightbulb'],['Music','/music','music'],['My account','/account','user'],['Dashboard','/login','sliders']];
+  const mobileLink=([label,href,symbol])=>'<a href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+icon(symbol)+' '+label+'</a>';
   return '<header class="bps-nav"><div class="bps-wrap"><a class="bps-logo" href="/" aria-label="Retzef bot home">'+avatar()+'<span>Retzef bot</span></a>'+
     '<nav class="bps-links" aria-label="Retzef bot’s pages">'+navLinks.map(link).join('')+'</nav><span class="bps-sp"></span>'+
-    '<div class="bps-nav-act">'+btn('Dashboard','/login','ghost','sliders','sm')+'</div>'+
-    '<div class="local-menu-wrap"><button class="bps-me-btn" data-action="account-menu" aria-label="Open account menu" aria-expanded="false">'+(preview?'D':icon('user'))+'</button><div id="account-menu" hidden></div></div>'+
+    '<div class="bps-nav-act">'+btn('Dashboard','/login','ghost','sliders','sm')+
+      (preview?'<div class="local-menu-wrap"><button class="bps-me-btn" data-action="account-menu" aria-label="Open account menu" aria-expanded="false">D</button><div id="account-menu" hidden></div></div>':btn('Sign in','/login','ghost','user','sm'))+'</div>'+
     '<button class="bps-btn bps-btn--sm bps-mode" data-action="theme" aria-label="Switch to '+(light?'dark':'light')+' mode" title="'+(light?'Dark':'Light')+' mode">'+icon('sun')+'</button>'+
     (preview?'<a class="bps-btn bps-btn--acc bps-btn--sm" href="/servers">'+icon('server')+'<span class="bps-add-long">Your servers</span><span class="bps-add-short">Servers</span></a>':
       '<a class="bps-btn bps-btn--acc bps-btn--sm" href="'+esc(invite)+'" target="_blank" rel="noopener noreferrer">'+icon('discord')+'<span class="bps-add-long">Add to Discord</span><span class="bps-add-short">Add</span></a>')+
     '<button class="bps-btn bps-btn--sm bps-burger" data-action="mobile-menu" aria-label="Menu" aria-expanded="false">'+icon('bars')+'</button></div>'+
-    '<nav class="bps-mob" id="mobile-menu" aria-label="Mobile navigation" hidden>'+
-    [['Home','/','house'],...navLinks,['Status','/status','user-check'],['Contact','/contact','envelope'],['Ideas','/ideas','lightbulb'],['Music','/music','music'],['My account','/account','user']].map(([n,h,i])=>'<a href="'+h+'"'+(path===h?' aria-current="page"':'')+'>'+icon(i)+' '+n+'</a>').join('')+
-    btn('Open dashboard','/login','acc')+'</nav></header>';
+    '<nav class="bps-mnav" id="mobile-menu" aria-label="Mobile navigation" hidden>'+mobileLinks.map(mobileLink).join('')+
+    (preview?btn('Your servers','/servers','acc'):btn('Add to Discord',invite,'acc','discord'))+'</nav></header>';
 }
 export function footer() {
   return '<footer class="bps-foot"><div class="bps-wrap"><div class="bps-foot-grid"><div class="bps-foot-brand"><a class="bps-logo" href="/">'+avatar()+'<span>Retzef bot</span></a><p>'+description+'</p></div>'+
