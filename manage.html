@@ -27,12 +27,13 @@ body{background:radial-gradient(ellipse at 78% -15%,rgba(255,145,58,.10),transpa
 @media(max-width:800px){.layout{display:block}.sidebar{position:relative;height:auto;padding:12px 14px 10px;border-right:0;border-bottom:1px solid #252b38;gap:10px}.mobile-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{padding:0;font-size:16px}.mark{width:32px;height:32px}.server{max-width:58%;padding:7px 9px;gap:8px}.server-icon{width:30px;height:30px}.server strong{display:block;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.server small{font-size:8px}.nav-wrap{width:100%;overflow:hidden}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;position:fixed;z-index:100;left:0;right:0;bottom:0;overflow-x:auto;overflow-y:hidden;gap:0;padding:6px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(12,14,19,.97);border-top:1px solid #303544;border-bottom:0;box-shadow:0 -10px 28px #0008;scrollbar-width:none;backdrop-filter:blur(18px)}.nav::-webkit-scrollbar{display:none}.nav button{display:flex;flex:1 0 74px;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:61px;padding:5px 3px;border:0;border-radius:9px;white-space:nowrap;font-size:10px}.nav button.active:before{display:none}.nav button .ico svg{width:21px;height:21px}.nav button.active{background:rgba(255,145,58,.11)}.more-menu{position:fixed;z-index:110;right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}.top{height:48px;padding:0 16px}.content{padding:20px 14px calc(92px + env(safe-area-inset-bottom))}.page-head{margin-bottom:17px}.page-head h1{font-size:24px}.page-head p{font-size:11px}.notice{font-size:10px;padding:10px 12px}.dash-hero{min-height:225px;padding:22px 20px}.dash-hero h2{font-size:28px}.dash-hero p{font-size:11px;max-width:310px}.hero-art{position:absolute;right:-62px;bottom:-32px;opacity:.24;transform:scale(.95)}.hero-actions{margin-top:17px}.hero-actions .btn{font-size:10px;padding:9px 11px}.section-heading{align-items:flex-start;flex-direction:column;margin:24px 0 12px}.clean-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.clean-stats .overview-stat{padding:13px;min-height:98px}.clean-stats strong{font-size:20px}.quick-grid{grid-template-columns:1fr;gap:8px}.quick-card{padding:13px}.card{padding:17px}.grid{gap:11px}#aiWorkspace{padding:16px}#aiWorkspace .ai-top h2{font-size:20px}#aiWorkspace .ai-tabs{margin-right:-2px}#aiWorkspace .ai-tabs button{padding:8px 10px;font-size:10px}}
 @media(max-width:380px){.server{max-width:54%}.server strong{max-width:105px}.dash-hero{padding:19px 16px}.dash-hero h2{font-size:25px}.hero-actions{gap:6px}.clean-stats .overview-stat{grid-template-columns:27px 1fr;column-gap:7px;padding:11px}.stat-icon{width:27px;height:27px}}
 </style>
-<link rel="stylesheet" href="/overview-dashboard.css">
+
+<link rel="stylesheet" href="/retzef-dashboard-theme.css">
 </head>
-<body>
+<body class="retzef-live-dashboard">
 <div class="layout">
 <aside class="sidebar">
-<div class="mobile-head"><div class="brand"><span class="mark">R</span><span>retzef <span style="color:#9297a7">tickets</span></span></div>
+<div class="mobile-head">
 <div class="server"><div class="server-icon" id="serverIcon">R</div><div><strong id="serverName">Loading server…</strong><br><small>SERVER DASHBOARD</small></div></div></div>
 <div class="nav-wrap"><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="Server dashboard navigation">
 <button class="active" data-page="overview"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.4a1.8 1.8 0 0 1-1.8 1.8h-4.8v-7h-4.8v7H4.8A1.8 1.8 0 0 1 3 20.2z"/></svg></span><span>Overview</span></button>
@@ -41,11 +42,11 @@ body{background:radial-gradient(ellipse at 78% -15%,rgba(255,145,58,.10),transpa
 <button data-page="ai"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2-2-5-1-5.7 1.8C3.5 5.1 2.5 8 4 10c-1.6 2.4-.7 5.3 1.8 6.2.3 3 3.4 4.6 6.2 2.7V3Zm0 0c2-2 5-1 5.7 1.8C20.5 5.1 21.5 8 20 10c1.6 2.4.7 5.3-1.8 6.2-.3 3-3.4 4.6-6.2 2.7V3Z"/><path d="M12 3v17"/></svg></span><span>AI</span></button>
 <button data-page="transcripts"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg></span><span>Transcripts</span></button>
 <button data-page="settings"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 2.8h4.6l.7 2.3 2 .9 2.2-1.1 2.3 4-1.8 1.7v2.3l1.8 1.7-2.3 4-2.2-1.1-2 .9-.7 2.3H9.7L9 18.4l-2-.9-2.2 1.1-2.3-4 1.8-1.7v-2.3L2.5 8.9l2.3-4L7 6l2-.9z"/><circle cx="12" cy="11.8" r="3"/></svg></span><span>Settings</span></button>
-</nav><div class="more-menu" id="moreMenu" hidden><a href="/">↗　Back to servers</a></div></div>
+</nav><div class="more-menu" id="moreMenu" hidden><a href="/workspace.html#servers">↗　Back to servers</a></div></div>
 <div class="sidebar-bottom">Retzef Tickets · Support tools<br><span style="color:#6e7381">AI is restricted to support tickets.</span></div>
 </aside>
 <main class="main">
-<header class="top"><div class="crumb"><a href="/">Servers</a>　/　<b id="crumbName">Dashboard</b></div><a href="/">← Back to servers</a></header>
+<header class="top"><a class="live-brand" href="/" aria-label="Retzef bot home"><img src="/website-recreation/public/retzef.webp" alt="">Retzef bot</a><div class="crumb"><a href="/workspace.html#servers">Servers</a>　/　<b id="crumbName">Dashboard</b></div><a href="/workspace.html#servers">← Back to servers</a></header>
 <div class="content">
 <div class="page-head"><div><div class="eyebrow">SERVER CONTROL CENTER</div><h1 id="pageTitle">Overview</h1><p id="pageDesc">Manage your support experience from one place.</p></div><span class="status"><i></i> Dashboard preview</span></div>
 <div class="notice"><strong>Live Discord setup:</strong> Configure the ticket workspace, then publish the AI Ticket Bot-style panel and commands directly to this server.</div>

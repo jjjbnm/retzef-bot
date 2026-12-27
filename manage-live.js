@@ -3,9 +3,6 @@ const q = id => document.getElementById(id);
 const guild = new URLSearchParams(location.search).get("guild");
 const ids = ["aiEnabled","aiModel","aiName","aiPrompt","handoff","ticketCategory","staffRole","welcomeMessage","ticketAi"];
 const localKey = "retzef-ticket-settings:" + guild;
-["/manage-mobile.css","/dashboard-upgrade.css"].forEach(href => {
-  const link=document.createElement("link");link.rel="stylesheet";link.href=href;document.head.appendChild(link);
-});
 if (!guild) return;
 function read() {
   const out = {};

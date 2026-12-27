@@ -4,7 +4,7 @@ const notice=$("notice");
 $("year").textContent=new Date().getFullYear();
 if(params.get("connected")==="1"){notice.textContent="Discord connected successfully. Your manageable servers are ready to load.";notice.hidden=false;}
 if(params.has("error")){notice.textContent="Discord sign-in could not be completed. Please try again.";notice.hidden=false;}
-if(params.has("connected")||params.has("error"))history.replaceState({},"","/");
+if(params.has("connected")||params.has("error"))history.replaceState({},"","/workspace.html#servers");
 const nav=$("main-nav"),toggle=$("menu-toggle");
 toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");}));
