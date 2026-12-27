@@ -4,9 +4,10 @@ import * as pages from './pages.js';
 import {dashboardShell,overview,settingsPage,canEdit,serverMenu,searchResults} from './dashboard.js';
 
 const root=document.getElementById('root');
+const live=document.documentElement.dataset.live==='true';
 const state={
   light:localStorage.getItem('retzef-theme')==='light',
-  preview:sessionStorage.getItem('retzef-preview')==='yes',
+  preview:!live && sessionStorage.getItem('retzef-preview')==='yes',
   config:{loginUrl:'https://1586767919935656091.botghost.app/login'},
   servers:[],filter:'All',commandQuery:'',commandOpen:'',category:'All',sort:'Most members',discoverQuery:'',
   ideaSort:'Most votes',ideas:[],listed:[],contactKind:'Idea',rankHidden:localStorage.getItem('retzef-rank-hidden')==='yes',
@@ -65,6 +66,11 @@ function titleFor(p) {
 }
 async function loadRoute({scroll=true}={}) {
   const version=++routeVersion,p=path();
+  if(live){
+    const query=new URLSearchParams(location.search);
+    if(p==='/' && (query.has('connected')||query.has('error'))){location.replace('/workspace.html'+location.search);return;}
+    if(['/login','/servers','/account'].includes(p)||p.startsWith('/servers/')){location.replace('/workspace.html#servers');return;}
+  }
   if(p==='/login'&&state.preview){history.replaceState({},'','/servers');return loadRoute({scroll});}
   document.title=titleFor(p);state.modal='';state.pending=null;state.sidebar=false;
   if(isDashboard()) {
@@ -89,7 +95,7 @@ async function loadRoute({scroll=true}={}) {
   else if(p.startsWith('/features/'))content=pages.featureDetail(p.split('/')[2]);
   else if(p==='/commands')content=pages.commandPage(state.commandQuery,state.commandOpen);
   else if(p==='/discover') {
-    try{state.listed=(await api('/api/preview/listed')).servers;}catch{}
+    if(!live)try{state.listed=(await api('/api/preview/listed')).servers;}catch{}
     if(version!==routeVersion)return;
     content=pages.discoverPage(state.category,state.sort,state.discoverQuery);
   }
@@ -103,11 +109,11 @@ async function loadRoute({scroll=true}={}) {
   }
   else if(p==='/servers')content=pages.serversPage(state.servers);
   else if(p==='/contact') {
-    let messages=[];try{messages=(await api('/api/preview/messages')).items;}catch{}
+    let messages=[];if(!live)try{messages=(await api('/api/preview/messages')).items;}catch{}
     content=pages.contactPage(state.contactKind,messages);
   }
   else if(p==='/ideas') {
-    try{state.ideas=(await api('/api/preview/ideas')).items;}catch{}
+    if(!live)try{state.ideas=(await api('/api/preview/ideas')).items;}catch{}
     if(version!==routeVersion)return;
     content=pages.ideasPage(state.ideas,state.ideaSort);
   }
@@ -155,6 +161,7 @@ function toggleMenu(kind) {
 function navigate(href,force=false) {
   const u=new URL(href,location.href);
   if(u.origin!==location.origin)return;
+  if(live && (['/login','/servers','/account'].includes(u.pathname)||u.pathname.startsWith('/servers/'))){location.assign('/workspace.html#servers');return;}
   if(state.dirty&&!force){state.pending=u.pathname+u.search+u.hash;openModal('discard');return;}
   closeModal();history.pushState({},'',u.pathname+u.search+u.hash);
   loadRoute();
@@ -197,9 +204,10 @@ root.addEventListener('click',async e=>{
       case 'start-preview':state.preview=true;sessionStorage.setItem('retzef-preview','yes');navigate('/servers');break;
       case 'end-preview':state.preview=false;sessionStorage.removeItem('retzef-preview');navigate('/login');break;
       case 'contact-kind':state.contactKind=v;root.querySelectorAll('[data-action="contact-kind"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===v)));break;
-      case 'post-idea':openModal('idea');break;
+      case 'post-idea':if(live){showToast('Ideas are unavailable on this site.');break;}openModal('idea');break;
       case 'idea-sort':state.ideaSort=v;shell(pages.ideasPage(state.ideas,v));break;
       case 'vote-idea':
+        if(live){showToast('Ideas are unavailable on this site.');break;}
         try{await api('/api/preview/ideas',{method:'PATCH',body:JSON.stringify({id:v})});state.ideas=(await api('/api/preview/ideas')).items;shell(pages.ideasPage(state.ideas,state.ideaSort));}catch(err){showToast(err.message);}break;
       case 'dash-search':openModal('search');break;
       case 'dash-back':state.sidebar=true;document.querySelector('.bpd-list')?.setAttribute('data-at','list');break;
@@ -218,6 +226,7 @@ root.addEventListener('click',async e=>{
   const a=e.target.closest('a[href]');
   if(a && !a.target && !e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0) {
     const u=new URL(a.href,location.href);
+    if(live && (u.pathname.endsWith('.html')||u.pathname.startsWith('/api/')))return;
     if(u.origin===location.origin && !a.hasAttribute('download')) {
       if(u.pathname===path() && u.hash && !isDashboard())return;
       e.preventDefault();navigate(u.href);return;
@@ -246,6 +255,7 @@ root.addEventListener('change',e=>{
 });
 root.addEventListener('submit',async e=>{
   const form=e.target;if(!['idea-form','contact-form'].includes(form.id))return;e.preventDefault();
+  if(live){showToast('This form is currently unavailable.');return;}
   const fd=new FormData(form),idea=form.id==='idea-form';
   const title=String(fd.get(idea?'title':'field0')||''),message=String(fd.get('message')||'');
   try {
@@ -264,7 +274,9 @@ window.addEventListener('popstate',()=>loadRoute());
 window.addEventListener('hashchange',()=>{if(isDashboard())loadRoute();});
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 try {
-  const [config,servers]=await Promise.all([api('/api/config'),api('/api/servers')]);
-  state.config=config;state.servers=servers.servers;
+  if(!live){
+    const [config,servers]=await Promise.all([api('/api/config'),api('/api/servers')]);
+    state.config=config;state.servers=servers.servers;
+  }
 }catch{}
 await loadRoute();
