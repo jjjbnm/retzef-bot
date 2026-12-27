@@ -209,3 +209,21 @@ body.retzef-workspace .bps{--acc:#3fc9df;--acc-btn:#3fc9df;--acc-ink:#111;--acc-
   .retzef-live-dashboard .layout .content .grid>[class*=span-]{grid-column:1/-1!important}
   .retzef-live-dashboard .field input,.retzef-live-dashboard .field select,.retzef-live-dashboard .field textarea{font-size:16px!important}
 }
+
+/* Remove remaining decorative orange accents from the old dashboard skin. */
+.retzef-live-dashboard .nav button.active:before{display:none!important}
+.retzef-live-dashboard .nav .ico svg{
+  width:18px;height:18px;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round;stroke-linejoin:round
+}
+.retzef-live-dashboard .dash-hero h2 span,.retzef-live-dashboard .hero-kicker,
+.retzef-live-dashboard .notice strong,.retzef-live-dashboard .overview-footnote span{
+  color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;background:none!important
+}
+.retzef-live-dashboard .hero-kicker i,.retzef-live-dashboard .status i{
+  background:var(--accent)!important;box-shadow:none!important
+}
+.retzef-live-dashboard #aiWorkspace .ai-tabs button.active{
+  background:rgba(63,201,223,.16)!important;border-color:var(--accent)!important;
+  color:var(--accent)!important;box-shadow:none!important
+}
